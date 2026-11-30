@@ -5,6 +5,7 @@
 **Aggregate Risk Level:** 1-High  
 **CIS v8 Safeguards:** 11.1, 11.2, 11.5  
 **NIST CSF Subcategories:** RC.RP, PR.DS  
+**Layered with:** AI-LLM-25 (the memory governance whose known-good state this control restores), AI-LLM-20 (training-data provenance that makes a poisoned corpus identifiable)
 
 ## Details
 Detailed Description:

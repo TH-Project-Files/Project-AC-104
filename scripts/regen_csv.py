@@ -1,4 +1,4 @@
-"""Regenerate data/AC-104-v1.2.3.csv and docs/controls_list.md from docs/controls/*.md.
+"""Regenerate data/AC-104-v1.2.4.csv and docs/controls_list.md from docs/controls/*.md.
 
 The markdown control files are the source of truth for: title, category, IG,
 aggregate risk, CIS/NIST mappings, layered-with, and the long-form Details text.
@@ -15,13 +15,14 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTROLS = ROOT / "docs" / "controls"
 # Released index files are frozen. Point this at the next version (e.g. v1.2.4)
 # before changing any control, and copy the current file there first.
-CSV_PATH = ROOT / "data" / "AC-104-v1.2.3.csv"
+CSV_PATH = ROOT / "data" / "AC-104-v1.2.4.csv"
 LIST_PATH = ROOT / "docs" / "controls_list.md"
 INDEX_PATH = ROOT / "docs" / "index.md"
 
 # new IDs inserted after these family siblings
 INSERT_AFTER = {"AI-APP-14": "AI-APP-13", "AI-NET-10": "AI-NET-09", "AI-USR-12": "AI-USR-11",
-                "AI-APP-15": "AI-APP-14", "AI-NET-11": "AI-NET-08"}
+                "AI-APP-15": "AI-APP-14", "AI-NET-11": "AI-NET-08",
+                "AI-LLM-25": "AI-LLM-24", "AI-LLM-26": "AI-LLM-25"}
 
 FIELD = re.compile(r"^\*\*(.+?):\*\*\s*(.*?)\s*$", re.M)
 

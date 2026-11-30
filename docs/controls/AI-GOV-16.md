@@ -11,7 +11,7 @@
 
 ## Details
 Detailed Description:
-Establish specialized AI change management workflows and evaluation gates for updates to any component of an AI system. This means that modifications to model versions, prompt templates, agent tools/plugins, or the Retrieval-Augmented Generation (RAG) corpus must go through formal change control, requiring automated regression tests (checking for jailbreaks, data leakage, and tool abuse), explicit approvals, and tested rollback plans before reaching production.
+Establish specialized AI change management workflows and evaluation gates for updates to any component of an AI system. This means that modifications to model versions, prompt templates, agent tools/plugins, or the Retrieval-Augmented Generation (RAG) corpus must go through formal change control, requiring automated regression tests (checking for jailbreaks, data leakage, and tool abuse), explicit approvals, and tested rollback plans before reaching production. When the artefact under review was itself written by a model — a detection rule, its tests, a prompt, an agent instruction — the gate's evaluator must be independent of the author: a different model family, a held-out test set the author never saw, or a human. The same model must never write a change, write its tests, and adjudicate the results.
 
 Minimum Evaluation Gate Requirements:
 To make the regression-testing mandate auditable, the CI/CD gate must enforce:
@@ -27,6 +27,7 @@ Examples:
 1. Integrate an LLM evaluation framework into the CI/CD pipeline as a blocking gate: every prompt-template or model-version change runs the versioned jailbreak and data-leakage suites, and promotion is denied automatically if detection falls below the defined threshold or any restricted-data probe regresses.
 2. Require formal Change Advisory Board (CAB) or security team approval for the introduction of new agentic tools/plugins, treating them with the same rigor as deploying a new firewall rule or external API integration.
 3. Establish a version control and rollback strategy for RAG knowledge bases, ensuring that if a newly ingested document causes an AI chatbot to leak sensitive information or hallucinate, the system can instantly revert to the previous verified state.
+4. For model-authored detections or rules that auto-promote into production (signature catalogs, SOAR playbooks, prompt patches), require a second check by a different model family against a held-out corpus plus a human sample review before promotion, and record which model authored, which evaluated, and which adjudicated each change.
 
 ---
 *Part of the Argus Centurion (AC-104) Open Source Security Framework.*

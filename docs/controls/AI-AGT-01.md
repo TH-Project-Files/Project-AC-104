@@ -5,7 +5,7 @@
 **Aggregate Risk Level:** 1-High  
 **CIS v8 Safeguards:** 16.2, 16.4  
 **NIST CSF Subcategories:** PR.AA, PR.PS  
-**Layered with:** AI-LLM-09 (IG 1 starter allowlisting that this control extends), AI-LLM-08 (the human-in-the-loop mandate this control operationalizes for agent tool-calls), AI-LLM-03 (least privilege), AI-LLM-23 (untrusted-content boundaries for page-embedded injection), AI-END-11 (governance of the browser extension/runtime surface these agents execute on)  
+**Layered with:** AI-LLM-09 (IG 1 starter allowlisting that this control extends), AI-LLM-08 (the human-in-the-loop mandate this control operationalizes for agent tool-calls), AI-LLM-03 (least privilege), AI-LLM-23 (untrusted-content boundaries for page-embedded injection), AI-END-11 (governance of the browser extension/runtime surface these agents execute on), AI-LLM-26 (every tool call and relayed instruction is validated as untrusted model output before execution)  
 
 ## Details
 Detailed Description:

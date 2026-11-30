@@ -4,7 +4,25 @@ All notable changes to the AC-104 (Argus Centurion) framework. Control IDs are n
 
 ## [Unreleased]
 
-Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.4.csv` so the released v1.2.3 index stays frozen.
+Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.5.csv` so the released v1.2.4 index stays frozen.
+
+## [1.2.4] — 2026-11-29
+
+Two new agentic controls (control count 120 → 122) and seven fold-ins, all drawn from gap clusters an automated AC-104 code review raised across production repositories, each checked against the full text of its nearest controls before being accepted.
+
+### Added
+- `data/AC-104-v1.2.4.csv` — new authoritative index (122 controls). `AC-104-v1.2.3.csv` is frozen at its 2026-11-23 content.
+- **AI-LLM-25** — *Govern persistent agent memory: record provenance at write time, reject instruction-shaped content, scope memory to its subject, expire it, and treat every recall as untrusted data.* (Applications & Data, IG 2, 2-Medium). Memory is the one place a prompt injection becomes durable and crosses sessions and users; no existing control governed it — AI-LLM-18 isolates sessions, AI-LLM-20 covers training data, AI-LLM-23 marks boundaries at read time, AI-REC-01 only restores. Write-time provenance, an instruction-shaped-content filter, subject confirmation for inferred memories, subject-scoped storage, expiry and self-service deletion, labelled untrusted recall, and logged writes. Cross-referenced from AI-LLM-18, AI-LLM-20, AI-LLM-23, AI-REC-01, and AI-LLM-04.
+- **AI-LLM-26** — *Treat model output as untrusted at every sink: encode on render, deterministically filter links, images, and markup, and never execute model-relayed instructions without an independent check.* (Applications & Data, IG 2, 2-Medium). AI-APP-01 covers data entering the model and AI-LLM-23 the boundaries inside its context; nothing covered the exit: output encoding, allowlisted Markdown/HTML rendering, link and image host restriction against image-based exfiltration, sandboxed origins for model-authored pages, deterministic validation of tool calls, queries, and relayed instructions, and no authority inferred from model text. Cross-referenced from AI-APP-01, AI-LLM-21, AI-LLM-23, AI-AGT-01, and AI-LLM-17.
+
+### Changed — gap closures folded into existing controls
+- **AI-LLM-23** — tool, agent, and MCP resource descriptions are untrusted data in an orchestrating model's context (new example 4); Layered-with field added.
+- **AI-MCP-01** — description review at registration and on `listChanged` (example 4); the hosting side of MCP — front-door publication, scoped tokens, per-resource AI-exposure flags, security trimming, fenced structured output (example 5); Layered-with field added.
+- **AI-APP-10** — explicit gateway model allowlist keyed to data classification with a named approver, no automatic addition from provider catalogs, new models through the AI-GOV-16 gate (example 4).
+- **AI-LLM-17** — sandboxing extended to AI ingestion parsers (document extraction, OCR, conversion services that open untrusted files with native libraries): ephemeral, authenticated, network-isolated, never WAF-exempt (description and example 4); Layered-with field added.
+- **AI-GOV-16** — evaluator independence: a model-authored change is never tested and adjudicated by the model that wrote it (description and example 4).
+- **AI-LLM-04** and **AI-NHI-01** — delegated actions carry both the human subject and the agent actor; agents never borrow a person's interactive session (example 4 on each); Layered-with added to AI-LLM-04.
+- `docs/methodology.md` — two new Applicability Triggers (persistent agent memory → AI-LLM-25; rendering or executing model output → AI-LLM-26); IG distribution 37 / 66 / 19; launch-plan Phase 4 count 41 → 43; ID ledger.
 
 ## [1.2.3] — 2026-11-23
 

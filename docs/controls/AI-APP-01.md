@@ -4,7 +4,8 @@
 **Implementation Group:** IG 1  
 **Aggregate Risk Level:** 2-Medium  
 **CIS v8 Safeguards:** 16.1  
-**NIST CSF Subcategories:** PR.DS
+**NIST CSF Subcategories:** PR.DS  
+**Layered with:** AI-LLM-26 (the exit side: model output is treated as untrusted at every rendering and execution sink), AI-LLM-23 (boundary markers inside the context between these two)
 
 ---
 

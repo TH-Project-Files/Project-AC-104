@@ -4,7 +4,8 @@
 **Implementation Group:** IG 3  
 **Aggregate Risk Level:** 3-Low  
 **CIS v8 Safeguards:** 16.1  
-**NIST CSF Subcategories:** PR.DS
+**NIST CSF Subcategories:** PR.DS  
+**Layered with:** AI-LLM-26 (injection and execution safety on the same output path; this control is leakage), AI-LLM-07 (the input-side redaction)
 
 ---
 
