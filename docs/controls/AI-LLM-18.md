@@ -4,7 +4,8 @@
 **Implementation Group:** IG 2  
 **Aggregate Risk Level:** 3-Low  
 **CIS v8 Safeguards:** 16.1  
-**NIST CSF Subcategories:** PR.DS
+**NIST CSF Subcategories:** PR.DS  
+**Layered with:** AI-LLM-25 (memory that is designed to outlive the session; isolation there is subject-scoped storage, not session identifiers)
 
 ---
 

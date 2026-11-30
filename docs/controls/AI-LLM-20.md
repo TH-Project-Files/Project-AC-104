@@ -4,7 +4,8 @@
 **Implementation Group:** IG 3  
 **Aggregate Risk Level:** 3-Low  
 **CIS v8 Safeguards:** 15.1  
-**NIST CSF Subcategories:** GV.SC
+**NIST CSF Subcategories:** GV.SC  
+**Layered with:** AI-LLM-25 (the runtime counterpart: provenance on agent memory rather than training data)
 
 ---
 
