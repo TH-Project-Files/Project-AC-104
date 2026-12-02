@@ -5,6 +5,7 @@
 **Aggregate Risk Level:** 1-High  
 **CIS v8 Safeguards:** 9.3, 13.3, 13.6  
 **NIST CSF Subcategories:** PR.PS, DE.CM  
+**Layered with:** AI-NET-12 (the inspection proxy must offer and accept post-quantum key exchange on both legs, or it silently downgrades every session it inspects)  
 
 ## Details
 Detailed Description:
