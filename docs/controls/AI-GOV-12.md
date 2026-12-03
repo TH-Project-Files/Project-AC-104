@@ -5,7 +5,7 @@
 **Aggregate Risk Level:** 2-Medium  
 **CIS v8 Safeguards:** 14.1, 17.1  
 **NIST CSF Subcategories:** PR.AT, RS.MA  
-**Layered with:** AI-GOV-09 (the governing protocol this tooling supports), AI-USR-04 and AI-USR-05 (the human challenge-response and liveness checks the tooling backs up), AI-USR-11 (identity proofing before a credential is first issued, the workflow in Example 4), AI-USR-09 (out-of-band confirmation, which does not depend on detection succeeding)  
+**Layered with:** AI-GOV-09 (the governing protocol this tooling supports), AI-USR-04 and AI-USR-05 (the human challenge-response and liveness checks the tooling backs up), AI-AUTH-06 (identity proofing before a credential is first issued, the workflow in Example 4), AI-USR-09 (out-of-band confirmation, which does not depend on detection succeeding)  
 
 ---
 
@@ -22,7 +22,7 @@ Examples:
 1. Deploy specialized deepfake and liveness detection software for the IT helpdesk to use when verifying identity for high-privilege account resets or MFA bypass requests.
 2. Integrate third-party deepfake analysis APIs into the financial approval workflow to automatically scan voicemail, recorded requests, or teleconferencing streams for synthetic artifacts before processing high-value wire transfers.
 3. Establish an incident response playbook that includes access to a specialized digital forensics service or a commercial deepfake-detection platform, enabling PR and Legal teams to rapidly verify the authenticity of suspicious media during a brand crisis.
-4. Add deepfake and injection-attack detection to remote hiring and onboarding: analyze video interviews for real-time face or voice substitution and for a virtual camera standing in for a physical one, and run the same checks on the identity-proofing session in which a new hire's first credential is issued (AI-USR-11).
+4. Add deepfake and injection-attack detection to remote hiring and onboarding: analyze video interviews for real-time face or voice substitution and for a virtual camera standing in for a physical one, and run the same checks on the identity-proofing session in which a new hire's first credential is issued (AI-AUTH-06).
 
 ---
 *Part of the Argus Centurion (AC-104) Open Source Security Framework.*

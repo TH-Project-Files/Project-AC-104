@@ -5,7 +5,7 @@
 **Aggregate Risk Level:** 3-Low  
 **CIS v8 Safeguards:** 4.1  
 **NIST CSF Subcategories:** PR.PS  
-**Layered with:** AI-END-01 (prevents execution from the locations this control watches), AI-DET-01 (correlates these changes with application-origin shell activity), AI-GOV-11 (the recovery verification that relies on this baseline)  
+**Layered with:** AI-END-01 (prevents execution from the locations this control watches), AI-DET-02 (correlates these changes with application-origin shell activity), AI-GOV-11 (the recovery verification that relies on this baseline)  
 
 ---
 

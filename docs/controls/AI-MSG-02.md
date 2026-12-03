@@ -19,7 +19,7 @@ AI exacerbates these risks by allowing attackers to generate hyper-personalized,
 Examples:
 1. Enable Mailbox Intelligence and Intelligence for Impersonation Protection within native enterprise email security anti-phishing policies to allow the system to automatically build behavioral models and take action on detected impersonation attempts.
 2. Integrate an AI-native security platform, such as a specialized API-based email security platform, which uses an API-based approach to analyze relationship patterns and identity deviations to protect against advanced business email compromise (BEC).
-3. Configure specific protection for high-value targets or VIPs by adding their names and email addresses to the protected users list in anti-phishing policies, ensuring the system applies stricter behavioral scrutiny to emails claiming to be from these individuals.
+3. Apply stricter behavioral scrutiny to emails that claim to come from high-value targets or VIPs, using the protected users list maintained under AI-USR-02 so that both controls run from one list.
 
 ---
 *Part of the Argus Centurion (AC-104) Open Source Security Framework.*

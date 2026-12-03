@@ -5,7 +5,7 @@
 **Aggregate Risk Level:** 1-High  
 **CIS v8 Safeguards:** 5.1, 5.2, 6.8  
 **NIST CSF Subcategories:** ID.AM, PR.AA  
-**Layered with:** AI-NHI-02 (hardware-backed agent identities), AI-PAM-01 (just-in-time elevation), AI-ACC-03 (token rotation). The behavioral monitoring in Example 3 belongs to the behavioral-baselining family (AI-GOV-15, AI-DLK-04, AI-MSG-02, AI-APP-05, AI-ACC-06) — evaluate shared platforms before procuring per-layer point tools., AI-LLM-04 (the actor-and-subject attribution those identities make possible), AI-DET-01 (detections and automatic containment for application and database accounts that leave their baseline), AI-GOV-16 (retirement of an AI system or model version handled as a change), AI-MCP-01 (the registry entries removed when an agent is retired)  
+**Layered with:** AI-NHI-02 (hardware-backed agent identities), AI-PAM-01 (just-in-time elevation), AI-ACC-03 (token rotation). The behavioral monitoring in Example 3 belongs to the behavioral-baselining family (AI-GOV-15, AI-DLK-04, AI-MSG-02, AI-APP-05, AI-ACC-06) — evaluate shared platforms before procuring per-layer point tools., AI-LLM-04 (the actor-and-subject attribution those identities make possible), AI-DET-02 (detections and automatic containment for application and database accounts that leave their baseline), AI-GOV-16 (retirement of an AI system or model version handled as a change), AI-MCP-01 (the registry entries removed when an agent is retired)  
 
 ---
 

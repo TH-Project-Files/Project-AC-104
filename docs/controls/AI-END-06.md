@@ -5,7 +5,7 @@
 **Aggregate Risk Level:** 3-Low  
 **CIS v8 Safeguards:** 10.1, 10.5  
 **NIST CSF Subcategories:** DE.CM, PR.PS  
-**Layered with:** AI-DET-01 (the detections for AI-driven intrusions whose containment action this control executes), AI-END-04 (the telemetry both depend on), AI-END-01 (prevents the shell from launching in the first place)  
+**Layered with:** AI-DET-02 (the detections for AI-driven intrusions whose containment action this control executes), AI-END-04 (the telemetry both depend on), AI-END-01 (prevents the shell from launching in the first place)  
 
 ---
 

@@ -5,7 +5,7 @@
 **Aggregate Risk Level:** 2-Medium  
 **CIS v8 Safeguards:** 17.7  
 **NIST CSF Subcategories:** RS.CO, RS.IM  
-**Layered with:** AI-GOV-11 (the playbook these exercises rehearse and whose time objectives they measure), AI-DET-01 (the automatic containment the exercise should either assume or expose as missing)  
+**Layered with:** AI-GOV-11 (the playbook these exercises rehearse and whose time objectives they measure), AI-DET-02 (the automatic containment the exercise should either assume or expose as missing)  
 
 ## Details
 Detailed Description:

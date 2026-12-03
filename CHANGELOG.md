@@ -4,7 +4,47 @@ All notable changes to the AC-104 (Argus Centurion) framework. Control IDs are n
 
 ## [Unreleased]
 
-Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.8.csv` so the released v1.2.7 index stays frozen.
+Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.9.csv` so the released v1.2.8 index stays frozen.
+
+## [1.2.8] — 2026-12-02
+
+One action per control (control count 123 → 126). Six controls are split out of compound controls, two pairs of controls that described the same action are merged, and one control is retired, so that each control is one action that one owner can complete and score with a single row.
+
+The fold-ins of v1.2.6 and v1.2.7 had left five controls holding two actions with different owners, and AI-END-03 had named two actions in its title since before v1.2.0. The splits and merges move text between controls; the only new requirements are the two examples noted under Added. The retirement of AI-APP-08 removes two examples of general CASB practice, which AC-104 leaves to the baseline framework. Merges and the retirement were decided from the full text of every control involved, not from titles.
+
+### Added
+- `data/AC-104-v1.2.8.csv` — new authoritative index (126 controls). `AC-104-v1.2.7.csv` is frozen at its 2026-12-02 content.
+- **AI-DET-02** — *Detect and automatically contain AI-driven intrusions at machine speed.* (Detection & Response, IG 2, 1-High). The half added to AI-DET-01 in v1.2.6: minimum detections, server and database telemetry, the workload-isolation primitive, and the three examples.
+- **AI-AUTH-06** — *Prove identity before a credential is first issued.* (Identity & Access, IG 2, 2-Medium). The identity-proofing half added to AI-USR-11 in v1.2.7: remote hiring and onboarding, hiring as an attack surface, enrollment at scale.
+- **AI-USR-13** — *Verify documents presented as evidence at their source.* (Governance & People, IG 2, 2-Medium). The document half added to AI-USR-09 in v1.2.7, plus one new example: an inventory of the processes that accept documents as proof.
+- **AI-APP-16** — *Run AI-driven vulnerability discovery against the organization's own applications.* (Applications & Data, IG 2, 2-Medium). The half added to AI-APP-07 in v1.2.7, with its minimum requirements and three examples.
+- **AI-APP-17** — *Govern AI meeting notetakers and recording assistants.* (Applications & Data, IG 1, 2-Medium). The notetaker material added to AI-APP-02 in v1.2.7.
+- **AI-END-12** — *Deploy Runtime Exploit Prevention to protect systems during the gap between a vulnerability becoming known and its patch being applied.* (Endpoints, IG 2, 1-High). The exploit-prevention half of AI-END-03, plus one new example: a coverage check of the systems that cannot take an emergency patch.
+
+### Removed
+- **AI-GOV-13** — *Conduct Continuous Red Teaming against AI defenses* (IG 3, 2-Medium). Merged into AI-LLM-16. The two controls described one red-team program for AI systems in nearly the same words, and each mixed automated and human-led testing.
+- **AI-LLM-14** — *Implement behavioral anomaly alerting for out-of-bounds AI agent activity* (IG 2, 3-Low). Merged into AI-DET-01, whose title already names agent and tool abuse and whose example 2 already described the same tool-use drift detection.
+- **AI-APP-08** — *Monitor 3rd-party connections via Cloud Application Security Broker (CASB)* (IG 3, 2-Medium). Retired. Its one AI-specific example, discovering and blocking unsanctioned AI tools with a CASB, is already example 1 of AI-GOV-03 and of AI-APP-02 at IG 1. Its other two examples (DLP on uploads to sanctioned SaaS platforms, and anomaly detection on bulk downloads) are general CASB practice and are not carried into another control.
+- The three IDs are not reused. In a tracker built on an earlier version, score AI-LLM-16 for AI-GOV-13 and AI-DET-01 for AI-LLM-14; the AI-APP-08 row has no successor.
+
+### Changed
+- **AI-LLM-16** — absorbs AI-GOV-13. Aggregate risk level 3-Low → 2-Medium (the level AI-GOV-13 carried); one paragraph on continuous testing added to the description and one sentence to the risk rationale; AI-GOV-13's three examples added unchanged as examples 4–6; Layered-with field added. The CIS and NIST mappings of AI-LLM-16 are unchanged.
+- **AI-DET-01** — returns to its v1.2.5 title and text (detections for attacks on AI systems); Layered-with points to AI-DET-02. It also absorbs AI-LLM-14: one sentence on the agent behavioral baseline in the description, agent runtime audit logs added to the minimum telemetry sources, one sentence added to the risk rationale, and AI-LLM-14's examples 2 and 3 added unchanged as examples 4–5 (its example 1 was already this control's example 2).
+- **AI-USR-11** — returns to service-desk and high-risk-request verification. It keeps the v1.2.7 voiceprint rule (title, description, example 4), which is the same action; identity proofing moves to AI-AUTH-06.
+- **AI-USR-09** — returns to its v1.2.6 title and text (out-of-band verification of the request); Layered-with points to AI-USR-13.
+- **AI-APP-07** — returns to its v1.2.6 title and text (DAST in CI/CD) and to **IG 3**. The IG 2 placement made in v1.2.7 was for the discovery half, which is now AI-APP-16 at IG 2.
+- **AI-END-03** — now patch management only (title, description, examples 1–2: emergency patching and AI-driven reachability analysis); Layered-with field added, pointing to AI-END-12.
+- **AI-APP-02** — returns to its v1.2.6 text (network and endpoint Shadow AI monitoring); Layered-with added, pointing to AI-APP-17.
+- References to the moved halves repointed: AI-APP-03, AI-APP-11, AI-DLK-03, AI-END-06, AI-END-07, AI-GOV-11, AI-GOV-18, AI-NHI-01 (AI-DET-01 → AI-DET-02) and AI-GOV-12 (AI-USR-11 → AI-AUTH-06).
+- References to the merged controls repointed: AI-GOV-16, AI-APP-16 and AI-DET-01 (AI-GOV-13 → AI-LLM-16), and the review prompt in `README.md` (AI-LLM-14 → AI-DET-01).
+- **AI-GOV-02** and **AI-LLM-11** — data classification text sorted between the two. AI-GOV-02 (IG 1) had a policy title and scanning-tool examples; AI-LLM-11 (IG 2) had a tooling title and a policy example. AI-GOV-02 now holds the scheme and policy: the classify-at-creation rule (from AI-LLM-11 example 3), a mapping of classification levels to the AI systems that may process them (the policy half of its former example 2), and the unified policy engine. AI-LLM-11 now holds the scanning and enforcement: its own examples 1–2, the legacy-repository scans, and AI-GOV-02's former examples 1–2 unchanged. Each gains a Layered-with field pointing to the other. Titles, groups, and risk levels are unchanged.
+- **AI-USR-01** (IG 1) — example 1 rewritten as the first-contact safety tip itself. It had described executive display-name impersonation and mailbox intelligence, which are AI-USR-02 and AI-MSG-02.
+- **AI-MSG-02** (IG 2) — example 3 no longer restates the VIP protected-users list of AI-USR-02 (IG 1); it applies the behavioral scrutiny to that list.
+- **AI-LLM-21** (IG 3) — example 1 now covers the output side at the gateway; prompt scanning and redaction at the same gateway is AI-LLM-07 (IG 2).
+- **AI-AGT-03** (IG 2) — example 2 no longer restates the reasoning and tool logging of AI-LLM-04 (IG 1); it links trace spans to those records and keeps the retrieved-context requirement. Layered-with field added.
+- `docs/methodology.md` — the one-action rule stated under Control ID Stability; the rule for merging duplicates; IG distribution 38 / 70 / 18; launch-plan counts (Phase 2: 31, Phase 3: 25, Phase 4: 45, Phase 5: 18); ID ledger, with the three retired IDs.
+- `docs/guides/smarter-agents.md` — the control count in its opening note corrected to 126 (it still read 122).
+- `scripts/regen_csv.py` — targets `data/AC-104-v1.2.8.csv`; six entries added to `INSERT_AFTER`. A new `RETIRED` set removes retired rows from the index, and the run now fails if any other row has no control file.
 
 ## [1.2.7] — 2026-12-02
 
