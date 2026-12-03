@@ -1,4 +1,4 @@
-"""Regenerate data/AC-104-v1.2.6.csv and docs/controls_list.md from docs/controls/*.md.
+"""Regenerate data/AC-104-v1.2.7.csv and docs/controls_list.md from docs/controls/*.md.
 
 The markdown control files are the source of truth for: title, category, IG,
 aggregate risk, CIS/NIST mappings, layered-with, and the long-form Details text.
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTROLS = ROOT / "docs" / "controls"
 # Released index files are frozen. Point this at the next version (e.g. v1.2.4)
 # before changing any control, and copy the current file there first.
-CSV_PATH = ROOT / "data" / "AC-104-v1.2.6.csv"
+CSV_PATH = ROOT / "data" / "AC-104-v1.2.7.csv"
 LIST_PATH = ROOT / "docs" / "controls_list.md"
 INDEX_PATH = ROOT / "docs" / "index.md"
 

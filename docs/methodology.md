@@ -54,7 +54,7 @@ Current distribution across the 123 controls (CIS v8 shown for comparison):
 
 | | IG 1 | IG 2 | IG 3 |
 |---|---|---|---|
-| **AC-104** (123 controls) | 37 (30%) | 66 (54%) | 20 (16%) |
+| **AC-104** (123 controls) | 37 (30%) | 67 (54%) | 19 (15%) |
 | **CIS v8** (153 safeguards) | 56 (37%) | 74 (48%) | 23 (15%) |
 
 The IG 2 weight is concentrated in the Applications & Data domain — the LLM/agentic core — because those controls presuppose that the organization is actually deploying AI. Which leads to the most important rule on this page:
@@ -87,8 +87,8 @@ The recommended rollout, in the spirit of CIS v8's IG-based phasing. Begin every
 | **1 — First 30 days** | IG 1 controls with 1-High aggregate risk | 7 | AI-VND-02, AI-GOV-17, AI-APP-11, AI-AUTH-01, AI-END-10, AI-USR-01, AI-USR-02 — contract terms, threat modeling, secrets hygiene, possession-first auth, continuous scanning, and two awareness toggles |
 | **2 — First quarter** | Remaining IG 1 | 30 | Complete the essential baseline: policy, catalog, training program, identity fundamentals |
 | **3 — Walk, priority slice** | IG 2 controls with 1-High aggregate risk | 23 | The highest-stakes operational controls: agent governance, gateway + egress enforcement, front-door-only ingress, NHI inventory, behavioral mailbox intelligence |
-| **4 — Walk, complete** | Remaining IG 2 | 43 | Full operational coverage |
-| **5 — Run** | IG 3 | 20 | Adopt as risk profile and resources justify |
+| **4 — Walk, complete** | Remaining IG 2 | 44 | Full operational coverage |
+| **5 — Run** | IG 3 | 19 | Adopt as risk profile and resources justify |
 
 Track progress with the maturity columns in the versioned CSV (below) and report phase-completion percentages to stakeholders.
 

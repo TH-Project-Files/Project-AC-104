@@ -4,7 +4,28 @@ All notable changes to the AC-104 (Argus Centurion) framework. Control IDs are n
 
 ## [Unreleased]
 
-Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.7.csv` so the released v1.2.6 index stays frozen.
+Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.8.csv` so the released v1.2.7 index stays frozen.
+
+## [1.2.7] — 2026-12-02
+
+Eight fold-ins and no new control IDs (control count stays at 123). They close gaps found by reviewing the framework against one test: AC-104 assumes a baseline such as CIS Controls v8 is already in place, and covers only the threats, risks, and changes that AI creates or accelerates. Gaps that a general baseline already addresses (backup and recovery, directory hardening, general application testing, cloud posture) were left to that baseline. Six AI-specific gaps remained and are folded into existing controls here.
+
+### Added
+- `data/AC-104-v1.2.7.csv` — new authoritative index (123 controls). `AC-104-v1.2.6.csv` is frozen at its 2026-12-02 content.
+
+### Changed — gap closures folded into existing controls
+- **AI-USR-11** — retitled. Two additions: a voiceprint is not a possession factor and is retired as an authenticator; and identity is proven before a credential is first issued, because a fabricated identity (a synthetic remote hire, an AI-generated applicant or vendor) passes every later check. New description, risk rationale, examples 4–7 (remote hiring and onboarding, hiring as an attack surface, enrollment at scale, voice biometrics), and a Layered-with field. Before this release every deepfake control addressed impersonation of a known person; none addressed an invented one.
+- **AI-GOV-12** — remote hiring and identity proofing added to the high-risk workflows that warrant detection tooling (description, risk rationale, example 4); Layered-with field added.
+- **AI-APP-07** — retitled to add AI-driven vulnerability discovery against the organization's own applications. New minimum requirements (scope set by exposure, source-aware and running-instance testing, a reproducible proof for every finding, the emergency patch clock for confirmed flaws in exposed applications, the testing agent run as an untrusted workload, re-runs as models improve, vendor terms for code sent to a provider), risk rationale, examples 4–6, and a Layered-with field. Moved IG 3 → IG 2 (see below).
+- **AI-APP-02** — AI meeting notetakers and recording bots covered: one sanctioned notetaker, the rest blocked through OAuth consent restrictions and meeting-platform settings, and a rule for conversations that are never recorded (description, risk rationale, examples 4–5); Layered-with field added.
+- **AI-APP-14** — package names invented by AI coding assistants (slopsquatting): the first use of any package is a reviewed event, and coding agents cannot add dependencies without the pipeline verifying them (description, risk rationale, examples 4–5).
+- **AI-NHI-01** — the end of the lifecycle: every agent and non-human identity has an owner, a review date, and a retirement procedure, and orphaned or unused identities are disabled by default (description, risk rationale, example 6).
+- **AI-GOV-16** — changes the organization does not choose: pinned model versions, a retirement calendar for provider deprecations, and retirement of an AI system handled as a change (description, a new minimum gate requirement, risk rationale, examples 5–6).
+- **AI-USR-09** — retitled to cover the documents presented to support a high-risk action: AI-forged invoices, identity documents, and credentials are confirmed with the issuer or by signature, not by appearance (description, risk rationale, examples 4–5); Layered-with field added.
+- `scripts/regen_csv.py` — targets `data/AC-104-v1.2.7.csv`.
+
+### Changed — Implementation Group
+- **AI-APP-07** moved IG 3 → IG 2. AI-driven discovery needs no dedicated hardware or specialist team, the framework's other pipeline-gate controls (AI-GOV-16, AI-LLM-10, AI-END-03) are already IG 2, and the threat it answers (an attacker's model studying an organization's bespoke internet-facing code) does not wait for IG 3 maturity. Distribution is now 37 / 67 / 19; `docs/methodology.md` is updated (IG table, Phase 4 count 43 → 44, Phase 5 count 20 → 19). Aggregate risk stays 2-Medium, so the control lands in Phase 4.
 
 ## [1.2.6] — 2026-12-02
 
