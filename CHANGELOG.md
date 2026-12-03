@@ -43,6 +43,7 @@ The fold-ins of v1.2.6 and v1.2.7 had left five controls holding two actions wit
 - **AI-LLM-21** (IG 3) — example 1 now covers the output side at the gateway; prompt scanning and redaction at the same gateway is AI-LLM-07 (IG 2).
 - **AI-AGT-03** (IG 2) — example 2 no longer restates the reasoning and tool logging of AI-LLM-04 (IG 1); it links trace spans to those records and keeps the retrieved-context requirement. Layered-with field added.
 - `docs/methodology.md` — the one-action rule stated under Control ID Stability; the rule for merging duplicates; IG distribution 38 / 70 / 18; launch-plan counts (Phase 2: 31, Phase 3: 25, Phase 4: 45, Phase 5: 18); ID ledger, with the three retired IDs.
+- `docs/guides/smarter-agents.md` — the control count in its opening note corrected to 126 (it still read 122).
 - `scripts/regen_csv.py` — targets `data/AC-104-v1.2.8.csv`; six entries added to `INSERT_AFTER`. A new `RETIRED` set removes retired rows from the index, and the run now fails if any other row has no control file.
 
 ## [1.2.7] — 2026-12-02
