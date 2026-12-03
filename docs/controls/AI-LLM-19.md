@@ -4,7 +4,8 @@
 **Implementation Group:** IG 3  
 **Aggregate Risk Level:** 3-Low  
 **CIS v8 Safeguards:** 15.1  
-**NIST CSF Subcategories:** GV.SC
+**NIST CSF Subcategories:** GV.SC  
+**Layered with:** AI-NET-12 (the cryptographic bill of materials kept alongside the AIBOM, and the post-quantum migration of the signatures used to verify integrity)  
 
 ---
 

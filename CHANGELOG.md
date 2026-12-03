@@ -4,7 +4,20 @@ All notable changes to the AC-104 (Argus Centurion) framework. Control IDs are n
 
 ## [Unreleased]
 
-Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.5.csv` so the released v1.2.4 index stays frozen.
+Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.6.csv` so the released v1.2.5 index stays frozen.
+
+## [1.2.5] — 2026-12-02
+
+Adds AI-NET-12, the framework's first post-quantum cryptography control (control count 122 → 123). Before this release no control addressed which public-key algorithms are in use or how to migrate them.
+
+### Added
+- `data/AC-104-v1.2.5.csv` — new authoritative index (123 controls). `AC-104-v1.2.4.csv` is frozen at its 2026-11-29 content.
+- **AI-NET-12** — *Deploy post-quantum cryptography in tunnels and applications: inventory quantum-vulnerable public-key cryptography, move key establishment to NIST-standardized ML-KEM first, plan the signature and PKI migration, and build in crypto-agility.* (Networking, IG 3, 2-Medium). Built on NIST's guidance: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), SP 800-208, and the transition schedule in NIST IR 8547 (final, October 2026), which deprecates quantum-vulnerable public-key algorithms after 2030 and disallows them after 2035. Requires an evidence-based cryptographic inventory, a priority order driven by how long data must stay confidential, TLS 1.3 with hybrid ML-KEM key exchange on front doors, gateways, and outbound connections, post-quantum key establishment on IPsec and SSH tunnels, a dated signature and PKI plan with long-lived roots of trust first, crypto-agility as an engineering standard, vendor roadmap commitments, and measurement of the key exchange actually negotiated. Existing cryptographic controls (AI-NHI-02, AI-GOV-14, AI-ACC-07, AI-LLM-20) govern what cryptography is used for, not which algorithms or how to replace them. Cross-referenced from AI-NET-11, AI-NET-08, AI-NET-09, AI-NHI-02, AI-VND-02, and AI-LLM-19. Control count 122 → 123 (IG 3: 19 → 20).
+
+### Changed
+- **AI-NET-11**, **AI-NET-08**, **AI-NET-09**, **AI-NHI-02**, **AI-VND-02**, **AI-LLM-19** — Layered-with back-references to AI-NET-12 (the field is new on AI-NET-09, AI-NHI-02, AI-VND-02, and AI-LLM-19). No change to their requirements.
+- `docs/methodology.md` — IG distribution 37 / 66 / 20; launch-plan Phase 5 count 19 → 20; ID ledger.
+- `scripts/regen_csv.py` — targets `data/AC-104-v1.2.5.csv`.
 
 ## [1.2.4] — 2026-11-29
 

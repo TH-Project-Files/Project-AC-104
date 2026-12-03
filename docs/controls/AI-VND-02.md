@@ -4,7 +4,8 @@
 **Implementation Group:** IG 1  
 **Aggregate Risk Level:** 1-High  
 **CIS v8 Safeguards:** 15.1, 15.2  
-**NIST CSF Subcategories:** GV.SC
+**NIST CSF Subcategories:** GV.SC  
+**Layered with:** AI-NET-12 (adds a dated post-quantum cryptography roadmap to the minimum terms for products that will be in service past 2030)  
 
 ---
 
