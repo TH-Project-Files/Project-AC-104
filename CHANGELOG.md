@@ -4,7 +4,30 @@ All notable changes to the AC-104 (Argus Centurion) framework. Control IDs are n
 
 ## [Unreleased]
 
-Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.6.csv` so the released v1.2.5 index stays frozen.
+Nothing yet. Before changing any control, point `CSV_PATH` in `scripts/regen_csv.py` at `data/AC-104-v1.2.7.csv` so the released v1.2.6 index stays frozen.
+
+## [1.2.6] — 2026-12-02
+
+Ten fold-ins and no new control IDs (control count stays at 123). They close the gaps found by walking the framework through a published account of AI-assisted intrusions into Linux application servers (Microsoft Security, 2026-12-01), in which records were queried about seven minutes after the first command and three peer servers were compromised within thirteen. Before this release the framework's detection, secrets, and response controls were worded for attacks on AI systems; they now also cover attacks carried out with AI tooling against conventional servers.
+
+### Added
+- `data/AC-104-v1.2.6.csv` — new authoritative index (123 controls). `AC-104-v1.2.5.csv` is frozen at its 2026-12-02 content.
+
+### Changed — gap closures folded into existing controls
+- **AI-DET-01** — retitled to name both halves: detections for attacks on AI systems and for AI-driven intrusions at machine speed. New minimum detections (application runtimes spawning shells, command bursts, retried steps, credential-file reads, database accounts leaving their baseline, relays and unexpected listeners, webhook uploads, decoy touches), two new telemetry sources (server workload telemetry, database audit logs), a server-isolation containment primitive, and examples 4–6 (automatic isolation on combined signals, decoy credentials and hosts, detecting the workaround after a block). High-confidence detections trigger containment automatically, with review afterward.
+- **AI-END-06** — coverage extended to servers and Linux application workloads in block-or-isolate mode, not alert-only (description and example 4); Layered-with field added.
+- **AI-END-01** — the same execution control applied to server runtimes: no shell from the application runtime, no execution from upload or other writable directories, read-only application code (description and example 4).
+- **AI-END-07** — named persistence locations on servers (authorized_keys, sudoers, crontabs, systemd units, web roots, upload directories, stored snippets and plugin settings) and use of the baseline to verify recovery (description and example 4); Layered-with field added.
+- **AI-APP-11** — retitled and scope widened from AI stacks to internet-facing applications: credentials in configuration files and backups, cloud instance-role credentials, and signing keys; a secrets manager does not put a secret out of reach of code running as the application, so the baseline adds per-application limits and rotation of everything reachable after a compromise (description, risk rationale, examples 4–5). Note for adopters: this is an IG 1 control in the first-30-days phase, and its scope is now larger.
+- **AI-NHI-01** — service and database accounts of conventional applications brought explicitly into scope, with least-privilege database grants and alerting on bulk reads (description and example 5).
+- **AI-DLK-03** — segmentation inside a tier: no peer-to-peer traffic between application servers by default, database listeners restricted to their application hosts, and a relay through a peer treated as a segmentation failure (description, risk rationale, examples 4–5); Layered-with field added.
+- **AI-GOV-11** — retitled to cover AI-driven intrusions: parallel response tracks, recovery defined as verified application state, and containment time objectives measured in minutes (description and examples 4–6); Layered-with field added.
+- **AI-GOV-18** — a minute-by-minute single-intrusion scenario alongside the simultaneous-incident scenario (description and example 3); Layered-with field added.
+- **AI-APP-03** — tarpits and decoy responses for automation that iterates (description and example 4); Layered-with field added.
+- `scripts/regen_csv.py` — targets `data/AC-104-v1.2.6.csv`.
+
+### Not addressed
+- Directory-service attacks from a server foothold (authentication relay and certificate-service abuse) remain out of scope; they belong to platform hardening guidance.
 
 ## [1.2.5] — 2026-12-02
 
