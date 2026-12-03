@@ -1,4 +1,4 @@
-"""Regenerate data/AC-104-v1.2.7.csv and docs/controls_list.md from docs/controls/*.md.
+"""Regenerate data/AC-104-v1.2.8.csv and docs/controls_list.md from docs/controls/*.md.
 
 The markdown control files are the source of truth for: title, category, IG,
 aggregate risk, CIS/NIST mappings, layered-with, and the long-form Details text.
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTROLS = ROOT / "docs" / "controls"
 # Released index files are frozen. Point this at the next version (e.g. v1.2.4)
 # before changing any control, and copy the current file there first.
-CSV_PATH = ROOT / "data" / "AC-104-v1.2.7.csv"
+CSV_PATH = ROOT / "data" / "AC-104-v1.2.8.csv"
 LIST_PATH = ROOT / "docs" / "controls_list.md"
 INDEX_PATH = ROOT / "docs" / "index.md"
 
@@ -23,7 +23,11 @@ INDEX_PATH = ROOT / "docs" / "index.md"
 INSERT_AFTER = {"AI-APP-14": "AI-APP-13", "AI-NET-10": "AI-NET-09", "AI-USR-12": "AI-USR-11",
                 "AI-APP-15": "AI-APP-14", "AI-NET-11": "AI-NET-08",
                 "AI-LLM-25": "AI-LLM-24", "AI-LLM-26": "AI-LLM-25",
-                "AI-NET-12": "AI-NET-07"}
+                "AI-NET-12": "AI-NET-07",
+                "AI-DET-02": "AI-DET-01", "AI-USR-13": "AI-USR-11", "AI-AUTH-06": "AI-AUTH-05",
+                "AI-APP-16": "AI-APP-05", "AI-APP-17": "AI-APP-02", "AI-END-12": "AI-END-03"}
+# IDs retired in the release being generated: their rows leave the index and the IDs are never reused
+RETIRED = {"AI-GOV-13", "AI-LLM-14", "AI-APP-08"}
 
 FIELD = re.compile(r"^\*\*(.+?):\*\*\s*(.*?)\s*$", re.M)
 
@@ -61,6 +65,10 @@ def main() -> None:
             order.insert(order.index(after) + 1, new_id)
     missing = set(mds) - set(order)
     assert not missing, f"md controls absent from CSV order: {missing}"
+    assert not (RETIRED & set(mds)), f"retired IDs still have control files: {RETIRED & set(mds)}"
+    gone = set(order) - set(mds)
+    assert gone <= RETIRED, f"CSV rows with no control file (list them in RETIRED if intended): {gone - RETIRED}"
+    order = [cid for cid in order if cid in mds]
 
     out = io.StringIO()
     w = csv.writer(out, lineterminator="\n")
@@ -80,6 +88,7 @@ def main() -> None:
     for new_id, after in INSERT_AFTER.items():
         if new_id not in list_order:
             list_order.insert(list_order.index(after) + 1, new_id)
+    list_order = [cid for cid in list_order if cid in mds]
     for cid in list_order:
         d = mds[cid]
         lines.append(f"| **[{cid}](./controls/{cid}.md)** | {d['category']} | "

@@ -50,11 +50,11 @@ Implementation Groups are **cumulative**, exactly as in CIS Controls v8: an IG 2
 - **IG 2 — Operational AI.** For organizations deploying AI integrations at scale, running agents in production, or carrying regulatory obligations. This is where the bulk of the LLM/agentic technical controls live.
 - **IG 3 — Specialized Defense.** High-end controls for mature, well-resourced, or high-risk environments — typically dedicated hardware (inline deep-learning inspection, HSM-backed identities), advanced provenance, and forensic-grade capabilities.
 
-Current distribution across the 123 controls (CIS v8 shown for comparison):
+Current distribution across the 126 controls (CIS v8 shown for comparison):
 
 | | IG 1 | IG 2 | IG 3 |
 |---|---|---|---|
-| **AC-104** (123 controls) | 37 (30%) | 67 (54%) | 19 (15%) |
+| **AC-104** (126 controls) | 38 (30%) | 70 (56%) | 18 (14%) |
 | **CIS v8** (153 safeguards) | 56 (37%) | 74 (48%) | 23 (15%) |
 
 The IG 2 weight is concentrated in the Applications & Data domain — the LLM/agentic core — because those controls presuppose that the organization is actually deploying AI. Which leads to the most important rule on this page:
@@ -85,10 +85,10 @@ The recommended rollout, in the spirit of CIS v8's IG-based phasing. Begin every
 | Phase | Scope | Count | Intent |
 |---|---|---|---|
 | **1 — First 30 days** | IG 1 controls with 1-High aggregate risk | 7 | AI-VND-02, AI-GOV-17, AI-APP-11, AI-AUTH-01, AI-END-10, AI-USR-01, AI-USR-02 — contract terms, threat modeling, secrets hygiene, possession-first auth, continuous scanning, and two awareness toggles |
-| **2 — First quarter** | Remaining IG 1 | 30 | Complete the essential baseline: policy, catalog, training program, identity fundamentals |
-| **3 — Walk, priority slice** | IG 2 controls with 1-High aggregate risk | 23 | The highest-stakes operational controls: agent governance, gateway + egress enforcement, front-door-only ingress, NHI inventory, behavioral mailbox intelligence |
-| **4 — Walk, complete** | Remaining IG 2 | 44 | Full operational coverage |
-| **5 — Run** | IG 3 | 19 | Adopt as risk profile and resources justify |
+| **2 — First quarter** | Remaining IG 1 | 31 | Complete the essential baseline: policy, catalog, training program, identity fundamentals |
+| **3 — Walk, priority slice** | IG 2 controls with 1-High aggregate risk | 25 | The highest-stakes operational controls: agent governance, gateway + egress enforcement, front-door-only ingress, NHI inventory, behavioral mailbox intelligence |
+| **4 — Walk, complete** | Remaining IG 2 | 45 | Full operational coverage |
+| **5 — Run** | IG 3 | 18 | Adopt as risk profile and resources justify |
 
 Track progress with the maturity columns in the versioned CSV (below) and report phase-completion percentages to stakeholders.
 
@@ -134,6 +134,10 @@ Control IDs are **never renumbered**. Gaps in the sequence are retired controls,
 - **Added in v1.2.3:** AI-NET-11 (front-door-only ingress, pre-authentication, and origin lockdown)
 - **Added in v1.2.4:** AI-LLM-25 (persistent agent memory governance), AI-LLM-26 (model output as untrusted at every sink)
 - **Added in v1.2.5:** AI-NET-12 (post-quantum cryptography deployment in tunnels and applications)
+- **Added in v1.2.8** (each split out of a control that had come to hold two separately scoreable actions): AI-DET-02 (detection and automatic containment of AI-driven intrusions, from AI-DET-01), AI-AUTH-06 (identity proofing before a first credential, from AI-USR-11), AI-USR-13 (verifying documents at their source, from AI-USR-09), AI-APP-16 (AI-driven vulnerability discovery, from AI-APP-07), AI-APP-17 (AI meeting notetakers, from AI-APP-02), AI-END-12 (runtime exploit prevention, from AI-END-03)
+- **Retired in v1.2.8:** AI-GOV-13 (continuous red teaming; merged into AI-LLM-16, which described the same program), AI-LLM-14 (agent behavioral anomaly alerting; merged into AI-DET-01, whose agent and tool-abuse detections already required it), AI-APP-08 (CASB monitoring; its AI-specific action, discovering and blocking unsanctioned AI tools, is already AI-GOV-03 and AI-APP-02, and the rest is general CASB practice that AC-104 leaves to the baseline framework)
+
+Each control is **one action**: something one owner can complete and score with a single row. New material is folded into an existing control only when it is the same action with the same owner and tooling; otherwise it receives its own ID. Two controls that ask for the same action are merged into one, and the retired ID stays in the list above as a gap.
 
 If you tracked an assessment against v1.1.x, re-map those three redefined IDs before comparing scores across versions.
 

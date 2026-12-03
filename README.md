@@ -179,7 +179,7 @@ To move from chaos to clarity:
 >   privacy of logged prompts and data, evaluation gates, and recovery.
 >
 > Loop and consumption limits are ADVISORY in this review (AI-LLM-02,
-> AI-APP-10, AI-LLM-14). Note missing rate limits, cost budgets, or
+> AI-APP-10, AI-DET-01). Note missing rate limits, cost budgets, or
 > iteration and recursion caps as observations in the Control Assessment,
 > never as findings. Do not propose hard iteration caps, loop detectors, or
 > kill switches in patches; they commonly terminate legitimate long-running

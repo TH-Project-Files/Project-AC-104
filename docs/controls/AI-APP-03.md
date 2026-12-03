@@ -5,7 +5,7 @@
 **Aggregate Risk Level:** 2-Medium  
 **CIS v8 Safeguards:** 16.11  
 **NIST CSF Subcategories:** PR.IR, PR.DS  
-**Layered with:** AI-APP-05 (the behavioral WAF this integrates with), AI-DET-01 (decoy credentials, records, and hosts inside the network; every decoy interaction here is routed to its detections)  
+**Layered with:** AI-APP-05 (the behavioral WAF this integrates with), AI-DET-02 (decoy credentials, records, and hosts inside the network; every decoy interaction here is routed to its detections)  
 
 ---
 
@@ -22,7 +22,7 @@ Examples:
 1. Integrate a bot management solution with an existing Web Application Firewall (WAF) to apply real-time behavioral scoring to all incoming web and mobile traffic.
 2. Implement invisible, risk-based challenges on high-value pages such as login, checkout, and account creation to stop automated fraud.
 3. Configure granular security policies that trigger different automated responses—such as blocking, rate-limiting, or serving a honey pot—based on the specific bot score and intent identified by the detection engine.
-4. Slow and mislead automation that iterates, instead of only blocking it: tarpit high-scoring clients with delayed responses, and return plausible decoy responses or decoy endpoints to requests that probe for upload handlers, administrative paths, or configuration files, so that an agentic framework spends its retries on nothing or concludes its objective is met. Alert on every interaction with a decoy (AI-DET-01).
+4. Slow and mislead automation that iterates, instead of only blocking it: tarpit high-scoring clients with delayed responses, and return plausible decoy responses or decoy endpoints to requests that probe for upload handlers, administrative paths, or configuration files, so that an agentic framework spends its retries on nothing or concludes its objective is met. Alert on every interaction with a decoy (AI-DET-02).
 
 ---
 *Part of the Argus Centurion (AC-104) Open Source Security Framework.*
